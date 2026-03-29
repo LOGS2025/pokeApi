@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- <link rel="stylesheet" href="../static/styles.css"> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sue+Ellen+Francisco&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.13.6/dist/axios.min.js"></script>
+</head>
+<body>
+    <!-- Input para elegir primer pokemon (tarjeta?)  -->
+    <div class="left-container">
+        <header>
+            <h1>Pokémon</h1>
+        </header>
+        <div class="pokeInput">
+            <ul>
+                <li><button id="btn-submit" type="submit">Elegir pokemon</button></li>
+                <li><input id="inputPokemonPropio" type="number"></li>
+                <li><button class="btn" id="combate" >Combate</button></li>
+                <li><button class="btn" id="siguiente" >Siguiente!</button></li>
+            </ul>
+        </div>
+        <!-- Dos tarjetas de los pokemones en "combate" -->
+        <div class="tarjetas">
+            <div>
+                <div class="cardContainer">
+                    <img id="imgPokemon1" src="" alt="">
+                </div>
+                <ul>
+                    <li id="atributoPokemon1"></li>
+                    <li id="atributoPokemon1"></li>
+                    <li id="atributoPokemon1"></li>
+                    <li id="atributoPokemon1"></li>
+                    <li id="atributoPokemon1"></li>
+                    <li id="atributoPokemon1"></li>
+                </ul>
+            </div> 
+            <div>
+                <div class="cardContainer">
+                    <img id="imgPokemon2" src="" alt="">
+                </div>
+                <ul>
+                    <li id="atributoPokemon2"></li>
+                    <li id="atributoPokemon2"></li>
+                    <li id="atributoPokemon2"></li>
+                    <li id="atributoPokemon2"></li>
+                    <li id="atributoPokemon2"></li>
+                    <li id="atributoPokemon2"></li>
+                </ul>
+            </div> 
+        </div>
+    </div>
+    <div class="right-container">
+        <div>
+            <span id="logCombatePokemon"></span>
+        </div>
+    </div>
+    <!-- <div  id="newButton"> -->
+        <!-- <div class="rmButton" id="ref"></div> -->
+
+    <script src="{{ url_for('static', filename='pokeapi.js') }}"></script>
+    <!-- <script src="../static/pokeapi.js"></script> -->
+</body>
+</html>
+
