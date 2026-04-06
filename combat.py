@@ -118,18 +118,76 @@ volado si todo es igual
 cantidad de daño dependiendo tabla de tipos
 '''
 
+# {'nuestro_pokemon': {
+#     'sprite_back': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/112.png', 
+#     'sprite_front': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/112.png', 
+#     'sprite_name': 'rhydon', 
+#     'sprite_hp': 105, 
+#     'sprite_attack': 130, 
+#     'sprite_defense': 120, 
+#     'sprite_speed': 40, 
+#     'sprite_type': 'ground'}, 
+
 def atacante(pokemon,pokemon_combatiente) :
-    primer = 0
-    if pokemon["velocidad"] > pokemon_combatiente["velocidad"] :
+    if pokemon["sprite_speed"] > pokemon_combatiente["sprite_speed"]  :
         # Empieza nuestro pokemon
         primer = pokemon
+        segundo = pokemon_combatiente
     else :
         # Empieza el otro pokemon
+        segundo = pokemon
         primer = pokemon_combatiente
-    return primer
+    print(primer)
+    print(segundo)
+    return primer, segundo
 
-# def combate(pokemon, pokemon_combatiente) :
-#
-#
-#
-#
+def checkHP(hp_pokemon):
+    return True if hp_pokemon <= 0 else False
+
+def substractHP(dp_ataca, hp_defiende, def_defiende):
+    daño = dp_ataca-(def_defiende/5)
+    hp_defiende = hp_defiende - (daño)
+    return hp_defiende, daño
+
+def randomize_damage():
+    pass
+
+def combate(pokemon, pokemon_combatiente) :
+    primero = pokemon
+    segundo = pokemon_combatiente
+    logs = [] # Logs de combate simulado
+    ronda = 1
+    hp_primero = primero["sprite_hp"]
+    dp_primero = primero["sprite_attack"]
+    def_primero = primero["sprite_defense"]
+    hp_segundo = segundo["sprite_hp"]
+    dp_segundo = segundo["sprite_attack"]
+    def_segundo = segundo["sprite_defense"]
+    daño = 0
+    # Intercambio hasta que hp <= 0
+    while True:
+        hp_segundo,daño = substractHP(dp_primero, hp_segundo, def_segundo)
+        logs.append(
+            f"ronda-{ronda}-1 : {primero['sprite_name']} ataca y {segundo['sprite_name']} recibe {daño} de daño!"
+            )
+        if checkHP(hp_segundo):
+            logs.append(
+                f"fin-{ronda} : {segundo['sprite_name']} pierde!"
+                )
+            print(logs)
+            return logs
+        hp_primero,daño = substractHP(dp_segundo, hp_primero, def_primero)
+        logs.append(
+            f"ronda-{ronda}-2 : {segundo['sprite_name']} ataca y {primero['sprite_name']} recibe {daño} de daño!"
+             )
+        if checkHP(hp_primero):
+            logs.append(
+                f"fin-{ronda} : {primero['sprite_name']} pierde"
+                 )
+            print(logs)
+            return logs
+        ronda+=1
+    
+
+
+

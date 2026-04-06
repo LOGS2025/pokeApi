@@ -2,29 +2,22 @@ const inputPokepropio= document.querySelector('#inputPokemonPropio');
 const btn=document.querySelector('#btn-submit');
 const btnSiguiente=document.querySelector('#siguiente');
 const btnCombate=document.querySelector('#combate');
+const btnReset=document.querySelector('#reset');
+const spanCombate=document.querySelectorAll('#logCombatePokemon');
 const imgPokemon1=document.querySelector('#imgPokemon1');
 const imgPokemon2=document.querySelector('#imgPokemon2');
 const atributos_pokemon1 = document.querySelectorAll('#atributoPokemon1')
 const atributos_pokemon2 = document.querySelectorAll('#atributoPokemon2')
-// const continueButton = document.createElement("button");
-// const ref = document.querySelector("#ref");
-const derrotado = false;
 let pokeArray = [];
 let count = 0;
-// newBtn.insertBefore(continueButton,ref);
-// continueButton.textContent = 'ClickMe';
 
 const get_num = ()=>{ return inputPokepropio.value;}
-const pokeApiGet = (numPoke) => {
-    return axios.get(`https://pokeapi.co/api/v2/pokemon/${numPoke}`)
-}
-
+const pokeApiGet = (numPoke) => {return axios.get(`https://pokeapi.co/api/v2/pokemon/${numPoke}`)}
 function getRandomInt(min, max) {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
 const obtener_pokemon = async (pokeNumero)=>{
     try {
         const response = await pokeApiGet(pokeNumero);
@@ -88,10 +81,11 @@ function postPokemon() {
         .then(res => console.log(res.data))
         .catch(err => console.log(err));
 };
-function combatePokemon(){
+function combatePokemon(numero_combatiente){
     axios.post("/combate", 
         {
-            peticion : "combate"
+            nuestro_pokemon : pokeArray[0],
+            su_pokemon : pokeArray[numero_combatiente]
         },
         {
             headers: {
@@ -99,9 +93,23 @@ function combatePokemon(){
             }
         }
     )
-        .then(res => console.log(res.data))
+        .then(res => {
+            console.log(res.data)
+            datos = res.data
+            console.log(datos.mensaje)
+            console.log(datos)
+            console.log(datos.logs[0])
+
+            spanCombate[count].textContent = datos.mensaje
+            spanCombate[count+1].textContent = datos.logs[0]
+        })
         .catch(err => console.log(err));
 };
+function resetCombate(){
+    pokeArray = "";
+    count = 0;
+};
+
 btn.addEventListener('click', async () => {
     const num = get_num();
 
@@ -115,8 +123,8 @@ btn.addEventListener('click', async () => {
     postPokemon();
     count++;
     postPokemon();
+    count--;
 });
-// continueButton.addEventListener('click',()=>{
 btnSiguiente.addEventListener('click',()=>{
     count++;
     imgPokemon2.setAttribute(
@@ -125,10 +133,9 @@ btnSiguiente.addEventListener('click',()=>{
     postPokemon();
 });
 btnCombate.addEventListener('click',()=>{
-    combatePokemon();
+    combatePokemon(count+1);
 });
-
-
-
-// newBtn.removeChild(continueButton);
+btnReset.addEventListener('click',()=>{
+    resetCombate();
+});
 
